@@ -83,6 +83,11 @@
     .nav-cta:hover { border-color: var(--chalk); background: var(--chalk); color: var(--night); }
     .nav-cta svg { width: 14px; height: 14px; }
     .menu-toggle { display: none; }
+    .menu-icon { width: 18px; display: grid; gap: 5px; }
+    .menu-icon span { width: 100%; height: 1.5px; display: block; background: currentColor; transition: transform .35s var(--ease), opacity .2s ease; }
+    .menu-toggle[aria-expanded="true"] .menu-icon span:first-child { transform: translateY(6.5px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(2) { opacity: 0; transform: scaleX(.4); }
+    .menu-toggle[aria-expanded="true"] .menu-icon span:last-child { transform: translateY(-6.5px) rotate(-45deg); }
     .hero-content { position: relative; z-index: 10; width: min(var(--page), calc(100% - var(--gutter) * 2)); min-height: inherit; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; margin-inline: auto; padding-top: 70px; padding-bottom: 142px; }
     .hero-copy { width: min(780px, 66%); transform: translate3d(var(--px, 0px), var(--py, 0px), 0); will-change: transform; }
     .hero-copy .eyebrow { color: var(--ice); }
@@ -276,18 +281,36 @@
     @keyframes beacon { 0%,100% { box-shadow: 0 0 0 5px rgb(242 99 60 / .12); transform: scale(.9); } 50% { box-shadow: 0 0 0 11px rgb(242 99 60 / 0); transform: scale(1.12); } }
     @keyframes hud-breathe { 0%,100% { opacity: .18; } 50% { opacity: .7; } }
     @keyframes route-dash { to { stroke-dashoffset: -60; } }
+    @keyframes ice-link-in { to { opacity: 1; transform: translateY(0); } }
     @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
     @keyframes ticker { to { transform: translateX(-50%); } }
 
     @media (min-width: 1600px) { .hero-content { padding-bottom: 155px; } }
     @media (max-width: 950px) {
       .nav { grid-template-columns: 1fr auto; }
-      .nav-links { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; justify-content: center; gap: 25px; background: var(--night); font-family: var(--display); font-size: 30px; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: opacity .25s ease, visibility .25s ease, transform .25s var(--ease); }
-      .nav-links.is-open { opacity: 1; visibility: visible; transform: none; }
-      .nav-links a { color: var(--chalk); }
+      .nav-links { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; padding: max(118px, calc(env(safe-area-inset-top) + 92px)) clamp(24px, 7vw, 42px) max(34px, calc(env(safe-area-inset-bottom) + 20px)); overflow: hidden auto; color: var(--night); background: radial-gradient(ellipse at 85% 88%, rgb(255 255 255 / .82), transparent 38%), repeating-radial-gradient(ellipse at 112% 108%, transparent 0 23px, rgb(18 36 45 / .045) 24px 25px, transparent 26px 48px), linear-gradient(145deg, #f4f8f7 0%, #dcebed 52%, #bfd9de 100%); clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); counter-reset: mobile-nav; font-family: var(--body); font-size: 20px; font-weight: 600; letter-spacing: -.025em; text-transform: none; opacity: 0; visibility: hidden; transition: clip-path .62s var(--ease), opacity .2s ease, visibility 0s linear .62s; }
+      .nav-links::before { content: "Choose your next line"; margin-bottom: 28px; color: var(--ink-soft); font-size: 9px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+      .nav-links::after { content: "Guided ascents · field-tested gear · good judgement"; margin-top: auto; padding-top: 24px; color: var(--ink-soft); font-size: 8px; font-weight: 600; letter-spacing: .11em; line-height: 1.6; text-transform: uppercase; }
+      .nav-links.is-open { clip-path: polygon(0 0, 100% 0, 100% 96%, 93% 100%, 0 96%); opacity: 1; visibility: visible; transition: clip-path .62s var(--ease), opacity .2s ease, visibility 0s; }
+      .nav-links a { position: relative; display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 10px; padding-block: 17px; border-bottom: 1px solid rgb(18 36 45 / .15); color: var(--night); font-family: var(--display); font-size: clamp(25px, 7vw, 34px); font-weight: 600; letter-spacing: .015em; line-height: .98; text-transform: uppercase; opacity: 0; transform: translateY(12px); }
+      .nav-links a::before { content: counter(mobile-nav, decimal-leading-zero); counter-increment: mobile-nav; color: var(--orange); font-family: var(--display); font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+      .nav-links.is-open a { animation: ice-link-in .42s var(--ease) both; }
+      .nav-links.is-open a:nth-of-type(1) { animation-delay: .12s; }
+      .nav-links.is-open a:nth-of-type(2) { animation-delay: .18s; }
+      .nav-links.is-open a:nth-of-type(3) { animation-delay: .24s; }
+      .nav-links.is-open a:nth-of-type(4) { animation-delay: .30s; }
+      .nav-links.is-open a:nth-of-type(5) { animation-delay: .36s; }
+      .nav-links a::after { position: static; width: 18px; height: auto; content: "↗"; background: none; color: var(--orange); font-size: 16px; opacity: .72; transform: none; }
+      .nav-links a:hover { color: var(--night); }
+      .nav-links a:hover::after { transform: translate(2px, -2px); }
+      .nav-links a.menu-book { display: flex; justify-content: space-between; gap: 16px; min-height: 58px; margin-top: 28px; padding: 0 18px; border: 1px solid var(--orange); background: var(--orange); color: var(--night); font-family: var(--body); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+      .nav-links a.menu-book::before { display: none; }
+      .nav-links a.menu-book::after { color: var(--night); }
       .nav-cta { display: none; }
-      .menu-toggle { position: relative; z-index: 40; width: 42px; height: 42px; display: grid; place-items: center; justify-self: end; border: 1px solid rgb(242 241 235 / .48); border-radius: 50%; background: transparent; color: var(--chalk); cursor: pointer; }
-      .menu-toggle svg { width: 18px; height: 18px; }
+      .menu-toggle { position: relative; z-index: 40; width: 44px; height: 44px; display: grid; place-items: center; justify-self: end; border: 1px solid rgb(242 241 235 / .68); border-radius: 50%; background: rgb(18 36 45 / .16); color: var(--chalk); cursor: pointer; backdrop-filter: blur(8px); transition: color .25s ease, background .25s ease, border-color .25s ease; }
+      .menu-toggle[aria-expanded="true"] { border-color: rgb(18 36 45 / .18); background: rgb(255 255 255 / .54); color: var(--night); }
+      .menu-open .brand { color: var(--night); }
+      .menu-open .brand-text small { color: var(--ink-soft); }
       .hero-copy { width: min(700px, 75%); }
       .climber-layer { right: -3%; width: min(53vw, 570px); opacity: .94; }
       .hero-orbit { top: 22%; right: -6%; width: 48vw; }
@@ -306,7 +329,7 @@
     @media (max-width: 680px) {
       :root { --gutter: 21px; }
       html { scroll-padding-top: 76px; }
-      .hero { min-height: 840px; min-height: max(760px, 100svh); }
+      .hero { min-height: max(900px, 100svh); }
       .nav { min-height: 72px; }
       .brand { font-size: 12px; }
       .brand-mark { width: 28px; }
@@ -325,6 +348,7 @@
       .hero-orbit { top: 39%; right: -25%; width: 75vw; opacity: .65; }
       .hero-caption { top: 49%; right: 14px; font-size: 7px; }
       .route-card { right: var(--gutter); bottom: 69px; width: min(280px, calc(100% - var(--gutter) * 2)); padding: 12px 13px 11px; }
+      .route-readout { display: none; }
       .route-card-main { grid-template-columns: 1fr 70px; }
       .route-chart { width: 70px; }
       .route-card h2 { font-size: 24px; }
@@ -390,12 +414,11 @@
       .footer-bottom span:last-child { text-align: left; }
     }
     @media (max-width: 390px) {
-      .hero { min-height: 800px; }
+      .hero { min-height: max(900px, 100svh); }
       .hero h1 { font-size: 67px; }
       .hero-actions .button { gap: 9px; padding-inline: 11px; font-size: 8px; }
       .route-card { bottom: 66px; }
       .route-card-bottom { font-size: 7px; }
-      .route-readout { margin-top: 10px; padding-top: 8px; }
       .fact { min-width: 0; }
       .fact strong { font-size: 21px; }
       .feature-meta { gap: 13px; }
@@ -419,14 +442,15 @@
         <svg class="brand-mark" viewBox="0 0 40 32" fill="none" aria-hidden="true"><path d="M2 27 13 8l6 10 5-8 14 17H2Z" stroke="currentColor" stroke-width="2"/><path d="m10 27 9-13 10 13M5 27h30" stroke="currentColor" stroke-width="1.2"/><path d="m23 16 1.5-2 1.7 2" stroke="currentColor" stroke-width="1.3"/></svg>
         <span class="brand-text">NORTHLINE<small>ALPINE OUTFITTERS</small></span>
       </a>
-      <div class="nav-links" id="navLinks">
+      <div class="nav-links" id="navLinks" aria-hidden="true" inert>
         <a href="#expeditions">Expeditions</a>
         <a href="#field-kit">Field kit</a>
         <a href="#field-notes">Field notes</a>
         <a href="#approach">Our approach</a>
+        <a class="menu-book" href="#book">Plan a climb</a>
       </div>
       <a class="nav-cta" href="#book">Plan your climb <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
     </nav>
   </header>
 
@@ -670,26 +694,27 @@
         document.querySelectorAll('.reveal').forEach((element) => element.classList.add('is-visible'));
       }
 
-      menuButton?.addEventListener('click', () => {
-        const open = menuButton.getAttribute('aria-expanded') === 'true';
-        menuButton.setAttribute('aria-expanded', String(!open));
-        menuButton.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation');
-        navLinks.classList.toggle('is-open', !open);
-        document.body.classList.toggle('menu-open', !open);
-      });
-      navLinks?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-        menuButton?.setAttribute('aria-expanded', 'false');
-        menuButton?.setAttribute('aria-label', 'Open navigation');
-        navLinks.classList.remove('is-open');
-        document.body.classList.remove('menu-open');
-      }));
+      const setMenuOpen = (open, returnFocus = true) => {
+        menuButton?.setAttribute('aria-expanded', String(open));
+        menuButton?.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        navLinks?.classList.toggle('is-open', open);
+        navLinks?.setAttribute('aria-hidden', String(!open));
+        if (navLinks) navLinks.inert = !open;
+        document.body.classList.toggle('menu-open', open);
+        if (open) navLinks?.querySelector('a')?.focus({ preventScroll: true });
+        else if (returnFocus) menuButton?.focus({ preventScroll: true });
+      };
+      menuButton?.addEventListener('click', () => setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true'));
+      navLinks?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenuOpen(false, false)));
       document.addEventListener('keydown', (event) => {
-        if (event.key !== 'Escape' || !navLinks.classList.contains('is-open')) return;
-        menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.setAttribute('aria-label', 'Open navigation');
-        navLinks.classList.remove('is-open');
-        document.body.classList.remove('menu-open');
-        menuButton.focus();
+        if (!navLinks?.classList.contains('is-open')) return;
+        if (event.key === 'Escape') { setMenuOpen(false); return; }
+        if (event.key !== 'Tab') return;
+        const menuItems = [...navLinks.querySelectorAll('a')];
+        const first = menuItems[0];
+        const last = menuItems[menuItems.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
       });
 
       const routes = [
