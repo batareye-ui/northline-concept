@@ -44,7 +44,7 @@
     .eyebrow .dot { width: 6px; height: 6px; margin-left: 1px; border-radius: 50%; background: var(--orange); }
     .section-kicker { color: var(--ink-soft); }
     .display { font-family: var(--display); font-weight: 600; letter-spacing: -.035em; text-transform: uppercase; }
-    .serif { font-family: var(--serif); font-weight: 400; font-style: italic; letter-spacing: -.025em; }
+    .serif { font-family: var(--serif); font-weight: 400; font-style: normal; letter-spacing: .005em; }
     .arrow { display: inline-grid; width: 34px; height: 34px; place-items: center; border: 1px solid currentColor; border-radius: 50%; transition: transform .28s var(--ease), background .28s var(--ease), color .28s var(--ease); }
     .button { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 18px; padding: 0 21px; border: 1px solid transparent; border-radius: 2px; background: var(--orange); color: var(--night); font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; transition: background .25s var(--ease), color .25s var(--ease), transform .25s var(--ease); }
     .button:hover { transform: translateY(-3px); background: #ff7951; }
@@ -88,7 +88,7 @@
     .hero-copy .eyebrow { color: var(--ice); }
     .hero h1 { max-width: 8.1em; margin: 27px 0 22px; font-size: clamp(78px, 10.5vw, 152px); line-height: .79; }
     .hero h1 span { display: block; white-space: nowrap; }
-    .hero h1 .serif { display: inline; color: var(--ice); font-size: .75em; line-height: 1; text-transform: none; }
+    .hero h1 .serif { display: inline; color: var(--orange); font-family: var(--display); font-size: .79em; font-style: normal; line-height: 1; text-transform: uppercase; }
     .hero-lede { max-width: 425px; margin: 0 0 30px; color: rgb(242 241 235 / .78); font-size: clamp(14px, 1.2vw, 16px); line-height: 1.72; }
     .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
     .hero-caption { position: absolute; z-index: 7; top: 47%; right: var(--gutter); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; color: rgb(242 241 235 / .78); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; writing-mode: vertical-rl; }
@@ -130,12 +130,12 @@
     .manifesto-aside .eyebrow { color: var(--ink-soft); }
     .manifesto-aside p { max-width: 230px; margin: 22px 0 0; color: var(--ink-soft); font-size: 12px; line-height: 1.8; }
     .manifesto-copy h2 { max-width: 850px; margin: 0; font-family: var(--display); font-size: clamp(54px, 7.1vw, 100px); font-weight: 600; letter-spacing: -.04em; line-height: .91; text-transform: uppercase; }
-    .manifesto-copy h2 em { display: block; margin-top: 8px; color: var(--orange); font-family: var(--serif); font-size: .82em; font-weight: 400; letter-spacing: -.035em; line-height: .92; text-transform: none; }
+    .manifesto-copy h2 em { display: block; margin-top: 8px; color: var(--orange); font-family: var(--display); font-size: .8em; font-style: normal; font-weight: 600; letter-spacing: -.035em; line-height: .92; text-transform: uppercase; }
     .manifesto-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-top: clamp(44px, 7vw, 94px); }
     .manifesto-bottom p { max-width: 380px; margin: 0; color: var(--ink-soft); font-size: 13px; line-height: 1.85; }
     .fact-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .fact { padding-top: 12px; border-top: 1px solid rgb(18 36 45 / .25); }
-    .fact strong { display: block; font-family: var(--display); font-size: 28px; font-weight: 600; letter-spacing: -.02em; }
+    .fact strong { display: block; font-family: var(--display); font-size: clamp(18px, 2vw, 25px); font-weight: 600; letter-spacing: -.02em; }
     .fact span { color: var(--ink-soft); font-size: 8px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
 
     .expeditions { position: relative; padding: clamp(80px, 10vw, 140px) 0 clamp(88px, 11vw, 154px); overflow: hidden; background: var(--night); color: var(--chalk); }
@@ -144,7 +144,7 @@
     .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: clamp(34px, 5vw, 70px); }
     .section-head .eyebrow { color: var(--ice); }
     .section-head h2 { max-width: 710px; margin: 18px 0 0; font-family: var(--display); font-size: clamp(54px, 7vw, 94px); font-weight: 600; letter-spacing: -.035em; line-height: .88; text-transform: uppercase; }
-    .section-head h2 .serif { color: var(--ice); font-family: var(--serif); font-weight: 400; font-size: .85em; text-transform: none; }
+    .section-head h2 .serif { color: var(--ice); font-family: var(--display); font-style: normal; font-weight: 600; font-size: .85em; text-transform: uppercase; }
     .section-head > p { max-width: 280px; margin: 0 0 5px; color: rgb(242 241 235 / .63); font-size: 12px; line-height: 1.75; }
     .expedition-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(34px, 6vw, 84px); align-items: stretch; }
     .route-select { display: flex; flex-direction: column; border-top: 1px solid rgb(242 241 235 / .28); }
@@ -172,11 +172,26 @@
     .feature-meta strong { display: block; margin-top: 4px; color: white; font-family: var(--display); font-size: 17px; font-weight: 600; letter-spacing: .02em; }
     .route-note { margin: 15px 0 0; color: rgb(242 241 235 / .46); font-size: 9px; line-height: 1.5; }
 
+    .trust { position: relative; padding: clamp(72px, 9vw, 122px) 0; overflow: hidden; background: #d9dfd9; }
+    .trust::before { position: absolute; inset: 0; content: ""; opacity: .55; background: repeating-linear-gradient(160deg, transparent 0 44px, rgb(18 36 45 / .055) 45px 46px, transparent 47px 94px); mask-image: linear-gradient(90deg, black, transparent 80%); pointer-events: none; }
+    .trust .wrap { position: relative; z-index: 1; }
+    .trust-head { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(28px, 7vw, 100px); align-items: end; margin-bottom: 38px; }
+    .trust-head .eyebrow { color: var(--ink-soft); }
+    .trust-head h2 { max-width: 490px; margin: 15px 0 0; font-family: var(--display); font-size: clamp(48px, 6vw, 78px); font-weight: 600; letter-spacing: -.035em; line-height: .9; text-transform: uppercase; }
+    .trust-head p { max-width: 500px; margin: 0 0 4px; color: var(--ink-soft); font-size: 13px; line-height: 1.8; }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgb(18 36 45 / .35); }
+    .trust-item { min-height: 175px; padding: 19px 20px 15px 0; border-bottom: 1px solid rgb(18 36 45 / .35); }
+    .trust-item + .trust-item { padding-left: 20px; border-left: 1px solid rgb(18 36 45 / .2); }
+    .trust-item b { display: block; margin-bottom: 26px; color: var(--orange); font-family: var(--display); font-size: 13px; font-weight: 600; letter-spacing: .1em; }
+    .trust-item h3 { margin: 0 0 8px; font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1; text-transform: uppercase; }
+    .trust-item p { max-width: 230px; margin: 0; color: var(--ink-soft); font-size: 10px; line-height: 1.7; }
+    .trust-foot { margin: 13px 0 0; color: var(--ink-soft); font-size: 9px; line-height: 1.6; }
+
     .gear { position: relative; padding: clamp(82px, 10vw, 140px) 0; background: var(--paper); overflow: hidden; }
     .gear-head { display: grid; grid-template-columns: 1fr .7fr; gap: 40px; align-items: end; margin-bottom: 45px; }
     .gear-head .eyebrow { color: var(--ink-soft); }
     .gear-head h2 { max-width: 680px; margin: 17px 0 0; font-family: var(--display); font-size: clamp(56px, 7.5vw, 100px); font-weight: 600; letter-spacing: -.04em; line-height: .86; text-transform: uppercase; }
-    .gear-head h2 em { color: var(--orange); font-family: var(--serif); font-weight: 400; text-transform: none; }
+    .gear-head h2 em { color: var(--orange); font-family: var(--display); font-style: normal; font-weight: 600; text-transform: uppercase; }
     .gear-head p { max-width: 340px; justify-self: end; margin: 0 0 5px; color: var(--ink-soft); font-size: 12px; line-height: 1.8; }
     .gear-panel { min-height: 520px; display: grid; grid-template-columns: 1.05fr .95fr; background: var(--night); color: var(--chalk); }
     .gear-visual { position: relative; min-height: 500px; overflow: hidden; background: #3b4547; }
@@ -187,7 +202,7 @@
     .gear-info { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(30px, 5vw, 68px); }
     .gear-info .eyebrow { color: var(--ice); }
     .gear-info h3 { max-width: 440px; margin: 23px 0 14px; font-family: var(--display); font-size: clamp(43px, 5.5vw, 72px); font-weight: 600; letter-spacing: -.035em; line-height: .88; text-transform: uppercase; }
-    .gear-info h3 em { color: var(--ice); font-family: var(--serif); font-weight: 400; text-transform: none; }
+    .gear-info h3 em { color: var(--orange); font-family: var(--display); font-style: normal; font-weight: 600; text-transform: uppercase; }
     .gear-info p { max-width: 370px; margin: 0; color: rgb(242 241 235 / .67); font-size: 12px; line-height: 1.8; }
     .gear-points { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 20px; margin: 28px 0 30px; padding: 0; list-style: none; }
     .gear-points li { display: flex; align-items: center; gap: 9px; color: rgb(242 241 235 / .83); font-size: 10px; }
@@ -199,7 +214,7 @@
     .notes-head { display: flex; justify-content: space-between; align-items: end; gap: 28px; margin-bottom: 48px; }
     .notes-head .eyebrow { color: var(--ink-soft); }
     .notes-head h2 { margin: 14px 0 0; font-family: var(--display); font-size: clamp(54px, 7vw, 90px); font-weight: 600; letter-spacing: -.04em; line-height: .9; text-transform: uppercase; }
-    .notes-head h2 em { color: var(--orange); font-family: var(--serif); font-weight: 400; text-transform: none; }
+    .notes-head h2 em { color: var(--orange); font-family: var(--display); font-style: normal; font-weight: 600; text-transform: uppercase; }
     .notes-head > p { max-width: 260px; margin: 0 0 5px; color: var(--ink-soft); font-size: 11px; line-height: 1.8; }
     .notes-grid { display: grid; grid-template-columns: 1.22fr .78fr .78fr; gap: 14px; align-items: stretch; }
     .note-card { position: relative; min-height: 420px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; background: var(--night); color: white; }
@@ -213,18 +228,38 @@
     .note-card:hover .note-card-top span:last-child { transform: rotate(45deg); background: var(--orange); color: var(--night); }
     .note-card-copy { padding: 22px; }
     .note-card-copy small { color: var(--ice); font-size: 8px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-    .note-card-copy h3 { max-width: 440px; margin: 8px 0; font-family: var(--display); font-size: clamp(26px, 3vw, 41px); font-weight: 600; letter-spacing: -.02em; line-height: .95; text-transform: uppercase; }
-    .note-card:not(:first-child) .note-card-copy h3 { font-size: clamp(25px, 2.3vw, 33px); }
-    .note-card-copy p { max-width: 380px; margin: 0; color: rgb(255 255 255 / .69); font-size: 10px; line-height: 1.65; }
+    .note-card-copy .note-title { display: block; max-width: 440px; margin: 8px 0; font-family: var(--display); font-size: clamp(26px, 3vw, 41px); font-weight: 600; letter-spacing: -.02em; line-height: .95; text-transform: uppercase; }
+    .note-card:not(:first-child) .note-title { font-size: clamp(25px, 2.3vw, 33px); }
+    .note-card-copy .note-summary { display: block; max-width: 380px; color: rgb(255 255 255 / .69); font-size: 10px; line-height: 1.65; }
+    button.note-card { width: 100%; padding: 0; border: 0; border-radius: 0; font: inherit; text-align: left; cursor: pointer; }
+    .note-dialog { width: min(620px, calc(100% - 32px)); max-height: min(80svh, 720px); padding: 0; overflow: auto; border: 1px solid rgb(242 241 235 / .35); background: var(--night); color: var(--chalk); box-shadow: 0 32px 100px rgb(0 0 0 / .45); }
+    .note-dialog::backdrop { background: rgb(6 17 22 / .74); backdrop-filter: blur(6px); }
+    .dialog-top { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border-bottom: 1px solid rgb(242 241 235 / .18); color: var(--ice); font-size: 9px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .dialog-close { width: 38px; height: 38px; border: 1px solid rgb(242 241 235 / .38); border-radius: 50%; background: transparent; color: var(--chalk); cursor: pointer; }
+    .dialog-body { padding: clamp(24px, 5vw, 48px); }
+    .dialog-body h2 { margin: 0 0 18px; font-family: var(--display); font-size: clamp(38px, 7vw, 64px); font-weight: 600; line-height: .9; text-transform: uppercase; }
+    .dialog-body p { color: rgb(242 241 235 / .76); font-size: 13px; line-height: 1.85; }
 
-    .closing { position: relative; min-height: 510px; display: grid; align-items: center; overflow: hidden; isolation: isolate; background: var(--night); color: var(--chalk); }
+    .closing { position: relative; min-height: 620px; display: grid; align-items: center; overflow: hidden; isolation: isolate; background: var(--night); color: var(--chalk); }
     .closing::before { position: absolute; z-index: -2; inset: -6%; content: ""; background: linear-gradient(90deg, rgb(9 22 29 / .88), rgb(9 22 29 / .34)), url("assets/summit-dawn.webp") center 56% / cover; transform: translateY(var(--close-y, 0px)) scale(1.08); }
     .closing::after { position: absolute; z-index: -1; inset: 0; content: ""; background: linear-gradient(0deg, rgb(9 22 29 / .45), transparent 60%); }
-    .closing-content { width: min(var(--page), calc(100% - var(--gutter) * 2)); margin-inline: auto; padding-block: 80px; }
+    .closing-content { width: min(var(--page), calc(100% - var(--gutter) * 2)); display: grid; grid-template-columns: 1fr minmax(330px, .72fr); align-items: center; gap: clamp(30px, 8vw, 110px); margin-inline: auto; padding-block: 80px; }
+    .closing-copy { max-width: 700px; }
     .closing .eyebrow { color: var(--ice); }
     .closing h2 { max-width: 850px; margin: 20px 0 28px; font-family: var(--display); font-size: clamp(62px, 9vw, 122px); font-weight: 600; letter-spacing: -.04em; line-height: .82; text-transform: uppercase; }
-    .closing h2 em { color: var(--ice); font-family: var(--serif); font-weight: 400; text-transform: none; }
+    .closing h2 em { color: var(--ice); font-family: var(--display); font-style: normal; font-weight: 600; text-transform: uppercase; }
     .closing p { max-width: 390px; margin: 0 0 26px; color: rgb(242 241 235 / .75); font-size: 12px; line-height: 1.75; }
+    .request-form { display: grid; gap: 14px; padding: clamp(20px, 3vw, 32px); border: 1px solid rgb(242 241 235 / .3); background: rgb(14 31 40 / .72); backdrop-filter: blur(16px); }
+    .request-form h3 { margin: 0 0 3px; font-family: var(--display); font-size: 27px; font-weight: 600; text-transform: uppercase; }
+    .request-form > p { margin: 0 0 5px; color: rgb(242 241 235 / .62); font-size: 10px; }
+    .form-field { display: grid; gap: 6px; }
+    .form-field label { color: rgb(242 241 235 / .7); font-size: 8px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .form-field input, .form-field select { width: 100%; min-height: 44px; padding: 0 11px; border: 1px solid rgb(242 241 235 / .3); border-radius: 0; background: rgb(242 241 235 / .07); color: var(--chalk); font: inherit; font-size: 11px; }
+    .form-field select option { color: var(--night); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .form-submit { width: 100%; cursor: pointer; }
+    .form-status { min-height: 16px; margin: 0; color: var(--ice); font-size: 10px; line-height: 1.5; }
+    .form-demo-note { margin: -5px 0 0; color: rgb(242 241 235 / .48); font-size: 8px; line-height: 1.55; }
     footer { padding: 34px 0 22px; background: var(--night); color: var(--chalk); }
     .footer-main { display: grid; grid-template-columns: 1fr auto auto; align-items: start; gap: 48px; padding-bottom: 28px; border-bottom: 1px solid rgb(242 241 235 / .18); }
     .footer-brand p { max-width: 280px; margin: 17px 0 0; color: rgb(242 241 235 / .56); font-size: 10px; line-height: 1.7; }
@@ -265,6 +300,8 @@
       .notes-grid { grid-template-columns: 1fr 1fr; }
       .note-card:first-child { grid-column: span 2; min-height: 480px; }
       .note-card:not(:first-child) { min-height: 350px; }
+      .trust-grid { grid-template-columns: 1fr 1fr; }
+      .trust-item:nth-child(3) { padding-left: 0; border-left: 0; }
     }
     @media (max-width: 680px) {
       :root { --gutter: 21px; }
@@ -337,7 +374,15 @@
       .notes-grid { grid-template-columns: 1fr; gap: 12px; }
       .note-card:first-child { grid-column: auto; min-height: 400px; }
       .note-card:not(:first-child) { min-height: 350px; }
-      .closing { min-height: 450px; }
+      .trust-head { display: block; }
+      .trust-head p { margin-top: 18px; }
+      .trust-grid { grid-template-columns: 1fr 1fr; }
+      .trust-item { min-height: 155px; padding-right: 12px; }
+      .trust-item + .trust-item { padding-left: 12px; }
+      .trust-item:nth-child(3) { padding-left: 0; border-left: 0; }
+      .closing { min-height: 600px; }
+      .closing-content { grid-template-columns: 1fr; gap: 30px; padding-block: 60px; }
+      .request-form { max-width: 560px; }
       .closing h2 { font-size: clamp(60px, 16vw, 94px); }
       .footer-main { grid-template-columns: 1fr 1fr; gap: 30px 20px; }
       .footer-brand { grid-column: span 2; }
@@ -355,6 +400,8 @@
       .fact strong { font-size: 21px; }
       .feature-meta { gap: 13px; }
       .feature-meta strong { font-size: 15px; }
+      .form-row { grid-template-columns: 1fr; }
+      .trust-item h3 { font-size: 21px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -378,7 +425,7 @@
         <a href="#field-notes">Field notes</a>
         <a href="#approach">Our approach</a>
       </div>
-      <a class="nav-cta" href="#expeditions">Plan your climb <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="nav-cta" href="#book">Plan your climb <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
     </nav>
   </header>
@@ -403,8 +450,8 @@
       <div class="hero-content">
         <div class="hero-copy" data-depth="4">
           <span class="eyebrow"><span class="dot"></span> Guided ascents / field-tested gear</span>
-          <h1 class="display" id="hero-title"><span>Find your</span><span><i class="serif">own</i> altitude.</span></h1>
-          <p class="hero-lede">Good mountains change your perspective. Good preparation gets you there. We bring the people, the knowledge and the kit for the way up.</p>
+          <h1 class="display" id="hero-title"><span>Up is the goal.</span><span><i class="serif">Down</i> is the plan.</span></h1>
+          <p class="hero-lede">Small-team alpine routes, guide-led preparation and equipment chosen for the mountain you’re actually climbing.</p>
           <div class="hero-actions">
             <a class="button" href="#expeditions">Explore expeditions <span class="arrow" aria-hidden="true">↗</span></a>
             <a class="button button--line" href="#field-kit">Meet the field kit</a>
@@ -412,14 +459,14 @@
         </div>
       </div>
       <aside class="route-card" data-depth="12" aria-label="Featured expedition: the high line">
-        <div class="route-card-top"><span>Next departure / 07.18</span><span class="route-live">Open</span></div>
+        <div class="route-card-top"><span>Dates &amp; pricing / By enquiry</span><span class="route-live">Plan ahead</span></div>
         <div class="route-card-main"><div><h2>The high line</h2><p>Alpine skills / 5 days / small team</p></div>
           <svg class="route-chart" viewBox="0 0 100 48" aria-label="Illustrative elevation profile"><path class="chart-base" d="M1 42h98M1 28h98M1 14h98"/><path class="chart-line" d="M2 41 16 37 25 38 35 29 45 32 56 20 67 24 77 13 87 17 98 3"/></svg>
         </div>
-        <div class="route-card-bottom"><span>High point <strong>4,180 m</strong></span><span>From <strong>€1,240</strong></span></div>
-        <div class="route-readout" aria-label="Illustrative ascent telemetry"><div><span class="route-readout-label">Ascent profile / live briefing</span><strong class="route-readout-value" data-altitude>3,240 m</strong></div><svg viewBox="0 0 100 24" aria-hidden="true"><path d="M0 20 10 17 18 18 28 13 38 15 49 9 58 12 69 6 80 8 90 3 100 4"/><circle cx="69" cy="6" r="2.2"/></svg></div>
+        <div class="route-card-bottom"><span>Route type <strong>Alpine ascent</strong></span><span>Team <strong>Small group</strong></span></div>
+        <div class="route-readout"><div><span class="route-readout-label">Before you book</span><strong class="route-readout-value">Dates / Quote</strong></div><svg viewBox="0 0 100 24" aria-hidden="true"><path d="M0 20 10 17 18 18 28 13 38 15 49 9 58 12 69 6 80 8 90 3 100 4"/><circle cx="69" cy="6" r="2.2"/></svg></div>
       </aside>
-      <div class="hero-bottom"><span>Built for the long way up</span><span class="hero-index"><b>01</b> / 04 <span class="scroll-cue">Scroll to explore <span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v11m0 0-4-4m4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></span></div>
+      <div class="hero-bottom"><span>Good judgement is part of the kit</span><span class="hero-index"><span class="scroll-cue">Explore the field guide <span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v11m0 0-4-4m4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></span></div>
     </section>
 
     <div class="ticker" aria-label="Our principles">
@@ -432,13 +479,13 @@
       <div class="wrap manifesto-grid">
         <aside class="manifesto-aside reveal"><span class="eyebrow section-kicker">01 / A better kind of ambition</span><p>We believe the best summit story begins long before the summit — with a plan that fits you, a guide who listens and equipment you trust.</p></aside>
         <div class="manifesto-copy reveal">
-          <h2 id="manifesto-title">The mountain sets the terms.<em>We help you meet them.</em></h2>
+          <h2 id="manifesto-title">Route first.<em>Ego last.</em></h2>
           <div class="manifesto-bottom">
             <p>Northline is a concept alpine outfitter built around the whole experience: thoughtful preparation, considered equipment and small-group journeys led by people who know these mountains by heart.</p>
-            <div class="fact-row" aria-label="Northline at a glance">
-              <div class="fact"><strong>1:4</strong><span>Guide / climber</span></div>
-              <div class="fact"><strong>4,000+</strong><span>Metres above</span></div>
-              <div class="fact"><strong>01</strong><span>Shared line</span></div>
+            <div class="fact-row" aria-label="What a trip brief should make clear">
+              <div class="fact"><strong>Team</strong><span>Group size before booking</span></div>
+              <div class="fact"><strong>Guide</strong><span>Credentials and experience</span></div>
+              <div class="fact"><strong>Kit</strong><span>Included items and hire costs</span></div>
             </div>
           </div>
         </div>
@@ -448,7 +495,7 @@
     <section class="expeditions" id="expeditions" aria-labelledby="expeditions-title">
       <div class="wrap">
         <div class="section-head reveal">
-          <div><span class="eyebrow">02 / Choose your line</span><h2 id="expeditions-title">Not a checklist.<br><span class="serif">A way in.</span></h2></div>
+          <div><span class="eyebrow">Choose your terrain</span><h2 id="expeditions-title">Three routes.<br><span class="serif">One clear brief.</span></h2></div>
           <p>From first crampon steps to high altitude days, choose a route that meets your experience — and leaves room to grow.</p>
         </div>
         <div class="expedition-layout reveal">
@@ -470,17 +517,30 @@
                 <p id="routeDescription">A focused alpine week: movement on snow, glacier travel and a summit day paced around the team.</p>
                 <div class="feature-meta"><span>High point<strong id="routeAltitude">4,180 m</strong></span><span>Duration<strong id="routeDuration">5 days</strong></span><span>Team<strong id="routeTeam">4 climbers</strong></span></div>
               </div>
-              <a href="#start" aria-label="Start planning the selected expedition"><span class="arrow" aria-hidden="true">↗</span></a>
+              <a href="#book" data-book-route aria-label="Ask about the selected expedition"><span class="arrow" aria-hidden="true">↗</span></a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
+    <section class="trust" id="trip-standard" aria-labelledby="trust-title">
+      <div class="wrap">
+        <div class="trust-head reveal"><div><span class="eyebrow section-kicker">A clear brief / before commitment</span><h2 id="trust-title">Know what<br>you’re saying yes to.</h2></div><p>In a real alpine booking, confidence comes from details, not grand promises. Every departure should make the guide’s qualifications, team size, prerequisites and changing mountain conditions easy to understand.</p></div>
+        <div class="trust-grid reveal">
+          <article class="trust-item"><b>01 / PEOPLE</b><h3>Guide credentials</h3><p>Name the lead guide, relevant IFMGA or national qualifications, and experience on the route.</p></article>
+          <article class="trust-item"><b>02 / FIT</b><h3>Readiness &amp; ratio</h3><p>State required skills, fitness expectations and maximum climbers per guide before payment.</p></article>
+          <article class="trust-item"><b>03 / COST</b><h3>Included, itemized</h3><p>Show guide fees, lodging, transport, equipment hire and insurance separately.</p></article>
+          <article class="trust-item"><b>04 / WEATHER</b><h3>Plan B, explained</h3><p>Set out weather calls, route alternatives, cancellation terms and refund timing.</p></article>
+        </div>
+        <p class="trust-foot">This concept describes the information a real operator should provide. It does not claim Northline holds certifications or insurance; all operational details require verification before launch.</p>
+      </div>
+    </section>
+
     <section class="gear" id="field-kit" aria-labelledby="gear-title">
       <div class="wrap">
         <div class="gear-head reveal">
-          <div><span class="eyebrow section-kicker">03 / What we carry</span><h2 id="gear-title">Less gear.<br><em>More meaning.</em></h2></div>
+          <div><span class="eyebrow section-kicker">Equipment / Field tested</span><h2 id="gear-title">Carry less.<br><em>Trust more.</em></h2></div>
           <p>Every piece earns its place. We test what we guide with, keep what works and help you build a kit that feels like yours.</p>
         </div>
         <div class="gear-panel reveal">
@@ -494,7 +554,7 @@
                 <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Built to last</li>
               </ul>
             </div>
-            <a class="button" href="#field-notes">Explore the kit <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="button" href="#field-kit">Explore the kit <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="gear-caption"><span>Selected with purpose / used with care</span><span>Northline equipment edit / prototype</span></div>
@@ -503,17 +563,27 @@
 
     <section class="field-notes" id="field-notes" aria-labelledby="notes-title">
       <div class="wrap">
-        <div class="notes-head reveal"><div><span class="eyebrow section-kicker">04 / Notes from the field</span><h2 id="notes-title">Learn the <em>mountain.</em></h2></div><p>A little knowledge goes a long way. Start with the decisions that make a day safer, calmer and more rewarding.</p></div>
+        <div class="notes-head reveal"><div><span class="eyebrow section-kicker">Field manual / Start here</span><h2 id="notes-title">Good judgement<br>is learned.</h2></div><p>Practical notes to help you assess a route, prepare your kit and arrive ready to make clear decisions.</p></div>
         <div class="notes-grid reveal">
-          <a class="note-card" href="#approach"><img src="assets/ridge-team.webp" alt="Mountaineers crossing an exposed snowy ridge" loading="lazy"><div class="note-card-top"><span>Field guide / 06 min</span><span aria-hidden="true">↗</span></div><div class="note-card-copy"><small>Mountain sense</small><h3>Reading a ridge before you step onto it</h3><p>Weather, terrain and team pace: the quiet decisions behind a good day in the mountains.</p></div></a>
-          <a class="note-card" href="#field-kit"><img src="assets/field-kit.webp" alt="Technical alpine equipment laid out on snow" loading="lazy"><div class="note-card-top"><span>Kit notes / 04 min</span><span aria-hidden="true">↗</span></div><div class="note-card-copy"><small>What matters</small><h3>Build a kit that works together</h3><p>Start with the mountain, not the shopping list.</p></div></a>
-          <a class="note-card" href="#expeditions"><img src="assets/summit-dawn.webp" alt="Sunrise opening over a high alpine summit" loading="lazy"><div class="note-card-top"><span>Route notes / 08 min</span><span aria-hidden="true">↗</span></div><div class="note-card-copy"><small>Before the climb</small><h3>Training for the long way up</h3><p>Build steady confidence before the altitude asks for it.</p></div></a>
+          <button class="note-card" type="button" data-note="0" aria-controls="noteDialog"><img src="assets/ridge-team.webp" alt="Mountaineers crossing an exposed snowy ridge" loading="lazy"><span class="note-card-top"><span>Field guide / Mountain sense</span><span aria-hidden="true">↗</span></span><span class="note-card-copy"><small>Route reading</small><strong class="note-title">Reading a ridge before you step onto it</strong><span class="note-summary">Weather, terrain and team pace: quiet decisions behind a good day out.</span></span></button>
+          <button class="note-card" type="button" data-note="1" aria-controls="noteDialog"><img src="assets/field-kit.webp" alt="Technical alpine equipment laid out on snow" loading="lazy"><span class="note-card-top"><span>Kit notes / Equipment</span><span aria-hidden="true">↗</span></span><span class="note-card-copy"><small>What matters</small><strong class="note-title">Build a kit that works together</strong><span class="note-summary">Start with the mountain, then check fit, compatibility and repairability.</span></span></button>
+          <button class="note-card" type="button" data-note="2" aria-controls="noteDialog"><img src="assets/summit-dawn.webp" alt="Sunrise opening over a high alpine summit" loading="lazy"><span class="note-card-top"><span>Route notes / Preparation</span><span aria-hidden="true">↗</span></span><span class="note-card-copy"><small>Before the climb</small><strong class="note-title">Training for the long way up</strong><span class="note-summary">Build steady confidence before altitude, cold and long days test it.</span></span></button>
         </div>
       </div>
     </section>
 
-    <section class="closing" id="start" aria-labelledby="closing-title">
-      <div class="closing-content reveal"><span class="eyebrow">Your next line starts here</span><h2 id="closing-title">The view is<br><em>worth the work.</em></h2><p>Tell us what you’re working toward. We’ll help you find the right route, the right people and the right preparation.</p><a class="button" href="#expeditions">Start planning <span class="arrow" aria-hidden="true">↗</span></a></div>
+    <section class="closing" id="book" aria-labelledby="closing-title">
+      <div class="closing-content reveal">
+        <div class="closing-copy"><span class="eyebrow">Start with a conversation</span><h2 id="closing-title">Ask the right<br>questions <em>first.</em></h2><p>Share your experience and the route you have in mind. A guide would review your brief and come back with dates, prerequisites and a clear quote.</p><a class="button" href="#expeditions">Compare routes <span class="arrow" aria-hidden="true">↗</span></a></div>
+        <form class="request-form" id="requestForm">
+          <div><h3>Ask about a climb</h3><p>Send a short trip brief. No payment or commitment.</p></div>
+          <div class="form-field"><label for="tripRoute">Route of interest</label><select id="tripRoute" name="route" required><option value="">Choose a route</option><option>The high line</option><option>Glacier school</option><option>Beyond the ridge</option><option>Help me choose</option></select></div>
+          <div class="form-row"><div class="form-field"><label for="tripExperience">Alpine experience</label><select id="tripExperience" name="experience" required><option value="">Choose one</option><option>New to alpine climbing</option><option>Some glacier experience</option><option>Experienced / multi-pitch</option></select></div><div class="form-field"><label for="tripEmail">Email address</label><input id="tripEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div></div>
+          <button class="button form-submit" type="submit">Prepare my trip brief <span class="arrow" aria-hidden="true">↗</span></button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <p class="form-demo-note">Portfolio demo only: this form does not send or store your details.</p>
+        </form>
+      </div>
     </section>
   </main>
 
@@ -522,11 +592,13 @@
       <div class="footer-main">
         <div class="footer-brand"><a class="brand" href="#top"><svg class="brand-mark" viewBox="0 0 40 32" fill="none" aria-hidden="true"><path d="M2 27 13 8l6 10 5-8 14 17H2Z" stroke="currentColor" stroke-width="2"/><path d="m10 27 9-13 10 13M5 27h30" stroke="currentColor" stroke-width="1.2"/></svg><span class="brand-text">NORTHLINE<small>ALPINE OUTFITTERS</small></span></a><p>Good judgement. Considered equipment. Better days in the mountains.</p></div>
         <nav class="footer-links" aria-label="Footer expeditions"><a href="#expeditions">Expeditions</a><a href="#field-kit">Field kit</a><a href="#approach">Our approach</a></nav>
-        <nav class="footer-links" aria-label="Footer information"><a href="#field-notes">Field notes</a><a href="#start">Contact</a><a href="#top">Back to top ↑</a></nav>
+        <nav class="footer-links" aria-label="Footer information"><a href="#field-notes">Field notes</a><a href="#book">Contact / trip brief</a><a href="#top">Back to top ↑</a></nav>
       </div>
       <div class="footer-bottom"><span>© 2026 Northline / Concept project</span><span>Fictional brand, itineraries and gear details for design demonstration.</span></div>
     </div>
   </footer>
+
+  <dialog class="note-dialog" id="noteDialog" aria-labelledby="noteDialogTitle"><div class="dialog-top"><span id="noteDialogKicker">Field note</span><button class="dialog-close" type="button" aria-label="Close field note">×</button></div><div class="dialog-body"><h2 id="noteDialogTitle"></h2><div id="noteDialogContent"></div></div></dialog>
 
   <script>
     (() => {
@@ -563,8 +635,6 @@
           orbit.style.setProperty('--py', `${smoothY * 10}px`);
           orbit.style.setProperty('--sy', `${scrollShift * .35}px`);
         }
-        const altitude = document.querySelector('[data-altitude]');
-        if (altitude) altitude.textContent = `${(3240 + Math.round(Math.max(0, Math.min(940, (window.scrollY / Math.max(1, hero.offsetHeight)) * 940)))).toLocaleString('en-US')} m`;
         const close = document.querySelector('.closing');
         if (close) close.style.setProperty('--close-y', `${Math.max(-16, Math.min(16, close.getBoundingClientRect().top * -.025))}px`);
         if (Math.abs(pointerX - smoothX) > .002 || Math.abs(pointerY - smoothY) > .002) requestMotion();
@@ -629,6 +699,7 @@
       ];
       const routeTabs = [...document.querySelectorAll('[data-route]')];
       const routeFeature = document.querySelector('#routeFeature');
+      const tripRoute = document.querySelector('#tripRoute');
       routeTabs.forEach((tab, index) => tab.addEventListener('click', () => {
         routeTabs.forEach((item, itemIndex) => {
           item.setAttribute('aria-selected', String(itemIndex === index));
@@ -644,6 +715,7 @@
         document.querySelector('#routeAltitude').textContent = route.altitude;
         document.querySelector('#routeDuration').textContent = route.duration;
         document.querySelector('#routeTeam').textContent = route.team;
+        if (tripRoute) tripRoute.value = route.name === 'The high line' ? 'The high line' : route.name === 'Glacier school' ? 'Glacier school' : 'Beyond the ridge';
         routeFeature.animate([{ opacity: .72, transform: 'translateY(7px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 320, easing: 'cubic-bezier(.2,.75,.25,1)' });
       }));
       routeTabs.forEach((item, index) => item.tabIndex = index === 0 ? 0 : -1);
@@ -655,6 +727,41 @@
         routeTabs[next].focus();
         routeTabs[next].click();
       });
+
+      document.querySelector('[data-book-route]')?.addEventListener('click', () => {
+        const selected = document.querySelector('[role="tab"][aria-selected="true"]');
+        if (tripRoute && selected) tripRoute.value = routes[Number(selected.dataset.route)]?.name || '';
+      });
+
+      const requestForm = document.querySelector('#requestForm');
+      requestForm?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!requestForm.reportValidity()) return;
+        const routeName = tripRoute.value;
+        document.querySelector('#formStatus').textContent = `Trip brief prepared for ${routeName}. This demo does not send or store your details.`;
+      });
+
+      const noteData = [
+        { kicker: 'Mountain sense / Route reading', title: 'Reading a ridge before you step onto it', paragraphs: ['A ridge is more than the line on a map. Before committing, look at wind direction, recent snowfall, sun exposure and the safest way back down.', 'Agree on turnaround points with the whole team. If weather, visibility or pace changes, a good plan makes it easier to change the objective without pressure.'] },
+        { kicker: 'Equipment / Kit notes', title: 'Build a kit that works together', paragraphs: ['Start with the route and conditions, then check how each layer and piece of hardware works with the rest. Boots, crampons and bindings should be tested together before the trip.', 'Ask the operator what is included, what can be hired and what you need to bring. A clear list helps prevent last-minute surprises and unnecessary purchases.'] },
+        { kicker: 'Preparation / Route notes', title: 'Training for the long way up', paragraphs: ['Build steady aerobic capacity and practise moving for several hours with the pack you expect to carry. Short, consistent outings are more useful than a single hard effort.', 'Use the published prerequisites to check whether the route matches your current experience. Share concerns early so the guide can recommend a better fit or a preparation plan.'] }
+      ];
+      const noteDialog = document.querySelector('#noteDialog');
+      const noteContent = document.querySelector('#noteDialogContent');
+      document.querySelectorAll('[data-note]').forEach((card) => card.addEventListener('click', () => {
+        const article = noteData[Number(card.dataset.note)];
+        if (!article || !noteDialog) return;
+        document.querySelector('#noteDialogKicker').textContent = article.kicker;
+        document.querySelector('#noteDialogTitle').textContent = article.title;
+        noteContent.replaceChildren(...article.paragraphs.map((paragraph) => {
+          const element = document.createElement('p');
+          element.textContent = paragraph;
+          return element;
+        }));
+        noteDialog.showModal();
+      }));
+      document.querySelector('.dialog-close')?.addEventListener('click', () => noteDialog.close());
+      noteDialog?.addEventListener('click', (event) => { if (event.target === noteDialog) noteDialog.close(); });
     })();
   </script>
 </body>
